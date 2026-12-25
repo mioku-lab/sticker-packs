@@ -35,7 +35,7 @@ npm run pack
 
 ## 发布
 
-1. 修改表情包并按需提升 `pack.json` 的 `version`。
+1. 修改表情包并提升对应 `pack.json` 的 `version`（内容变了但版本没变会导致发布失败）。
 2. 提交到 `main`。
 3. 推送版本标签，例如：
 
@@ -43,3 +43,5 @@ npm run pack
 git tag v1.0.0
 git push origin main --tags
 ```
+
+发布工作流会读取最新稳定版本的 `index.json` 作为基础：只打包并上传有更新的表情包，索引里未更新的表情包继续指向原来的资源包地址。
