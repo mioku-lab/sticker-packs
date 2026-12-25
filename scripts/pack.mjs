@@ -330,10 +330,13 @@ function validatePack(packDir) {
   }
 
   const files = collectFiles(packDir);
-  if (manifest.cover !== undefined) {
-    const coverRel = resolveRef(packDir, files, manifest.cover, "pack.json cover");
-    if (!IMAGE_EXTENSIONS.has(path.extname(coverRel).toLowerCase())) {
-      fail("pack.json cover 需要是图片");
+  if (manifest.avatar === undefined) {
+    fail("pack.json 必须声明 avatar");
+  }
+  {
+    const avatarRel = resolveRef(packDir, files, manifest.avatar, "pack.json avatar");
+    if (!IMAGE_EXTENSIONS.has(path.extname(avatarRel).toLowerCase())) {
+      fail("pack.json avatar 需要是图片");
     }
   }
   if (manifest.kind === "persona") {
@@ -426,9 +429,9 @@ function build() {
       url,
       sha256,
       size: buffer.length,
-      ...(manifest.cover
+      ...(manifest.avatar
         ? {
-            cover: `https://raw.githubusercontent.com/${remote}/main/packs/${manifest.id}/${manifest.cover}`,
+            avatar: `https://raw.githubusercontent.com/${remote}/main/packs/${manifest.id}/${manifest.avatar}`,
           }
         : {}),
       ...(manifest.compatibility

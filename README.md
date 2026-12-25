@@ -9,7 +9,7 @@ Mioku 表情包资源库。
 ```text
 packs/<name>/
   pack.json
-  cover.png
+  avatar.png
   LICENSE
   content/
     stickers.json
@@ -17,6 +17,7 @@ packs/<name>/
 ```
 
 - `pack.json` 的 `id` 必须和目录一致，例如 `packs/example-stickers/pack.json` 对应 `example-stickers`。
+- `pack.json` 必须声明 `avatar`，使用透明背景的大头照，建议 256×256；旧的 `cover` 字段已移除，不再读取。
 - `version` 是这个表情包的版本，改动内容后需要提升它。
 - `content/stickers.json` 列出角色、表情 ID、标签和图片路径。标签用来描述表情的含义，聊天侧接入后会按标签选择。
 - 图片支持 PNG、JPG、GIF、WebP。包内不允许脚本或可执行文件。
