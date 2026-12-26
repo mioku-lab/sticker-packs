@@ -17,6 +17,7 @@ const PACK_KIND = packageJson.packKind;
 const KIND_LABEL = { persona: "人格卡", sticker: "表情包" };
 
 const SLUG_RE = /^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/;
+const NUMERIC_ID_RE = /^\d+$/;
 const SEMVER_RE = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/;
 const TAG_RE = /^v\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/;
 const PROMPT_LANGS = new Set(["zh", "en", "ja", "ko", "yue"]);
@@ -240,6 +241,26 @@ function validatePersonaContent(packDir, files, content) {
   if (content.tts !== undefined) validateTts(packDir, files, content.tts);
 }
 
+function validateStickerMetadata(files, metadataRel, label) {
+  const metadata = readJson(files.get(metadataRel).abs, label);
+  if (!isRecord(metadata)) fail(`${label} 需要是 JSON 对象`);
+
+  for (const key of ["category", "description", "overlay_text", "label"]) {
+    if (metadata[key] !== undefined && typeof metadata[key] !== "string") {
+      fail(`${label}.${key} 需要是字符串`);
+    }
+  }
+  for (const key of ["emotions", "tags", "scenes"]) {
+    if (
+      metadata[key] !== undefined &&
+      (!Array.isArray(metadata[key]) ||
+        !metadata[key].every((item) => typeof item === "string"))
+    ) {
+      fail(`${label}.${key} 需要是字符串数组`);
+    }
+  }
+}
+
 function validateStickerContent(packDir, files, content) {
   if (!isRecord(content)) fail("content 需要是对象");
   const data = readJsonRef(packDir, files, content.stickers, "content.stickers");
@@ -261,7 +282,10 @@ function validateStickerContent(packDir, files, content) {
   const stickerIds = new Set();
   for (const [index, sticker] of data.stickers.entries()) {
     if (!isRecord(sticker)) fail(`stickers.stickers[${index}] 需要是对象`);
-    const id = requireSlug(sticker.id, `stickers.stickers[${index}].id`);
+    const id = requireString(sticker.id, `stickers.stickers[${index}].id`);
+    if (!NUMERIC_ID_RE.test(id)) {
+      fail(`stickers.stickers[${index}].id 必须是数字：${id}`);
+    }
     const character = requireSlug(
       sticker.character,
       `stickers.stickers[${index}].character`,
@@ -269,7 +293,7 @@ function validateStickerContent(packDir, files, content) {
     if (!characterIds.has(character)) {
       fail(`stickers.stickers[${index}].character 不存在：${character}`);
     }
-    requireString(sticker.label, `stickers.stickers[${index}].label`);
+    optionalString(sticker.label, `stickers.stickers[${index}].label`);
     optionalString(sticker.description, `stickers.stickers[${index}].description`);
     const imageRel = resolveRef(
       packDir,
@@ -280,6 +304,35 @@ function validateStickerContent(packDir, files, content) {
     if (!IMAGE_EXTENSIONS.has(path.extname(imageRel).toLowerCase())) {
       fail(`stickers.stickers[${index}].file 不是支持的图片格式`);
     }
+    const baseName = path.posix.basename(
+      imageRel,
+      path.posix.extname(imageRel),
+    );
+    if (baseName !== id) {
+      fail(
+        `stickers.stickers[${index}].file 文件名需要和 id 一致：${id} / ${baseName}`,
+      );
+    }
+
+    const metadataRef =
+      sticker.metadata !== undefined
+        ? sticker.metadata
+        : imageRel.replace(/\.[^./]+$/, ".json");
+    const metadataRel = resolveRef(
+      packDir,
+      files,
+      metadataRef,
+      `stickers.stickers[${index}].metadata`,
+    );
+    if (path.posix.extname(metadataRel).toLowerCase() !== ".json") {
+      fail(`stickers.stickers[${index}].metadata 需要是 JSON 文件`);
+    }
+    validateStickerMetadata(
+      files,
+      metadataRel,
+      `stickers.stickers[${index}].metadata`,
+    );
+
     const key = `${character}/${id}`;
     if (stickerIds.has(key)) fail(`表情 id 重复：${key}`);
     stickerIds.add(key);
