@@ -1,0 +1,290 @@
+{
+  "characters": [
+    {
+      "id": "miku",
+      "name": "初音未来"
+    }
+  ],
+  "stickers": [
+    {
+      "id": "1",
+      "character": "miku",
+      "file": "content/images/miku/1.jpg"
+    },
+    {
+      "id": "2",
+      "character": "miku",
+      "file": "content/images/miku/2.gif"
+    },
+    {
+      "id": "3",
+      "character": "miku",
+      "file": "content/images/miku/3.jpg"
+    },
+    {
+      "id": "4",
+      "character": "miku",
+      "file": "content/images/miku/4.jpg"
+    },
+    {
+      "id": "5",
+      "character": "miku",
+      "file": "content/images/miku/5.jpg"
+    },
+    {
+      "id": "6",
+      "character": "miku",
+      "file": "content/images/miku/6.jpg"
+    },
+    {
+      "id": "7",
+      "character": "miku",
+      "file": "content/images/miku/7.jpg"
+    },
+    {
+      "id": "8",
+      "character": "miku",
+      "file": "content/images/miku/8.jpg"
+    },
+    {
+      "id": "9",
+      "character": "miku",
+      "file": "content/images/miku/9.jpg"
+    },
+    {
+      "id": "10",
+      "character": "miku",
+      "file": "content/images/miku/10.jpg"
+    },
+    {
+      "id": "11",
+      "character": "miku",
+      "file": "content/images/miku/11.jpg"
+    },
+    {
+      "id": "12",
+      "character": "miku",
+      "file": "content/images/miku/12.jpg"
+    },
+    {
+      "id": "13",
+      "character": "miku",
+      "file": "content/images/miku/13.jpg"
+    },
+    {
+      "id": "14",
+      "character": "miku",
+      "file": "content/images/miku/14.jpg"
+    },
+    {
+      "id": "15",
+      "character": "miku",
+      "file": "content/images/miku/15.jpg"
+    },
+    {
+      "id": "16",
+      "character": "miku",
+      "file": "content/images/miku/16.jpg"
+    },
+    {
+      "id": "17",
+      "character": "miku",
+      "file": "content/images/miku/17.jpg"
+    },
+    {
+      "id": "18",
+      "character": "miku",
+      "file": "content/images/miku/18.jpg"
+    },
+    {
+      "id": "19",
+      "character": "miku",
+      "file": "content/images/miku/19.jpg"
+    },
+    {
+      "id": "20",
+      "character": "miku",
+      "file": "content/images/miku/20.jpg"
+    },
+    {
+      "id": "21",
+      "character": "miku",
+      "file": "content/images/miku/21.jpg"
+    },
+    {
+      "id": "22",
+      "character": "miku",
+      "file": "content/images/miku/22.jpg"
+    },
+    {
+      "id": "23",
+      "character": "miku",
+      "file": "content/images/miku/23.jpg"
+    },
+    {
+      "id": "24",
+      "character": "miku",
+      "file": "content/images/miku/24.jpg"
+    },
+    {
+      "id": "25",
+      "character": "miku",
+      "file": "content/images/miku/25.jpg"
+    },
+    {
+      "id": "26",
+      "character": "miku",
+      "file": "content/images/miku/26.jpg"
+    },
+    {
+      "id": "27",
+      "character": "miku",
+      "file": "content/images/miku/27.jpg"
+    },
+    {
+      "id": "28",
+      "character": "miku",
+      "file": "content/images/miku/28.jpg"
+    },
+    {
+      "id": "29",
+      "character": "miku",
+      "file": "content/images/miku/29.jpg"
+    },
+    {
+      "id": "30",
+      "character": "miku",
+      "file": "content/images/miku/30.jpg"
+    },
+    {
+      "id": "31",
+      "character": "miku",
+      "file": "content/images/miku/31.jpg"
+    },
+    {
+      "id": "32",
+      "character": "miku",
+      "file": "content/images/miku/32.jpg"
+    },
+    {
+      "id": "33",
+      "character": "miku",
+      "file": "content/images/miku/33.gif"
+    },
+    {
+      "id": "34",
+      "character": "miku",
+      "file": "content/images/miku/34.gif"
+    },
+    {
+      "id": "35",
+      "character": "miku",
+      "file": "content/images/miku/35.jpg"
+    },
+    {
+      "id": "36",
+      "character": "miku",
+      "file": "content/images/miku/36.jpg"
+    },
+    {
+      "id": "37",
+      "character": "miku",
+      "file": "content/images/miku/37.gif"
+    },
+    {
+      "id": "38",
+      "character": "miku",
+      "file": "content/images/miku/38.jpg"
+    },
+    {
+      "id": "39",
+      "character": "miku",
+      "file": "content/images/miku/39.jpg"
+    },
+    {
+      "id": "40",
+      "character": "miku",
+      "file": "content/images/miku/40.jpg"
+    },
+    {
+      "id": "41",
+      "character": "miku",
+      "file": "content/images/miku/41.gif"
+    },
+    {
+      "id": "42",
+      "character": "miku",
+      "file": "content/images/miku/42.jpg"
+    },
+    {
+      "id": "43",
+      "character": "miku",
+      "file": "content/images/miku/43.gif"
+    },
+    {
+      "id": "44",
+      "character": "miku",
+      "file": "content/images/miku/44.gif"
+    },
+    {
+      "id": "45",
+      "character": "miku",
+      "file": "content/images/miku/45.jpg"
+    },
+    {
+      "id": "46",
+      "character": "miku",
+      "file": "content/images/miku/46.jpg"
+    },
+    {
+      "id": "47",
+      "character": "miku",
+      "file": "content/images/miku/47.jpg"
+    },
+    {
+      "id": "48",
+      "character": "miku",
+      "file": "content/images/miku/48.gif"
+    },
+    {
+      "id": "49",
+      "character": "miku",
+      "file": "content/images/miku/49.jpg"
+    },
+    {
+      "id": "50",
+      "character": "miku",
+      "file": "content/images/miku/50.gif"
+    },
+    {
+      "id": "51",
+      "character": "miku",
+      "file": "content/images/miku/51.jpg"
+    },
+    {
+      "id": "52",
+      "character": "miku",
+      "file": "content/images/miku/52.jpg"
+    },
+    {
+      "id": "53",
+      "character": "miku",
+      "file": "content/images/miku/53.jpg"
+    },
+    {
+      "id": "54",
+      "character": "miku",
+      "file": "content/images/miku/54.gif"
+    },
+    {
+      "id": "55",
+      "character": "miku",
+      "file": "content/images/miku/55.jpg"
+    },
+    {
+      "id": "56",
+      "character": "miku",
+      "file": "content/images/miku/56.gif"
+    }
+  ]
+}

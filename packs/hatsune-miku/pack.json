@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "hatsune-miku",
+  "kind": "sticker",
+  "version": "1.0.0",
+  "title": "初音未来表情包",
+  "description": "Q 版初音未来的日常表情，共 56 张，包含静态图与动态图，覆盖开心、委屈、吐槽、催更等聊天场景。",
+  "avatar": "avatar.png",
+  "tags": [
+    "初音未来",
+    "Hatsune Miku",
+    "VOCALOID",
+    "Q版",
+    "表情包",
+    "二次元"
+  ],
+  "license": "MIT",
+  "content": {
+    "stickers": "content/stickers.json"
+  }
+}
